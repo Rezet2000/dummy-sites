@@ -1,65 +1,75 @@
-import Image from "next/image";
+import Link from "next/link";
+import type { Metadata } from "next";
+import { BRANDS } from "@/lib/brands";
+import { DEMO_PASSWORD, DEMO_USERNAME } from "@/lib/auth";
 
-export default function Home() {
+export const metadata: Metadata = {
+  title: "Scraper Test Suite — 5 Energy Portals",
+  description:
+    "Five fake energy-company client portals for battle-testing AI scrapers.",
+};
+
+export default function LandingPage() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
+    <main className="mx-auto w-full max-w-5xl px-6 py-12">
+      <header className="mb-10">
+        <p className="font-mono text-xs uppercase tracking-widest text-slate-500">
+          scraper test suite
+        </p>
+        <h1 className="mt-2 text-3xl font-semibold text-slate-900 sm:text-4xl">
+          Five energy-company portals, all different
+        </h1>
+        <p className="mt-3 max-w-3xl text-slate-600">
+          Each portal hides PDF invoices behind a different navigation pattern.
+          They share credentials but maintain separate sessions — your scraper
+          has to log in to each one independently.
+        </p>
+      </header>
+
+      <section className="mb-10 rounded-lg border border-slate-200 bg-slate-50 p-5">
+        <p className="text-sm font-medium text-slate-700">
+          Demo credentials (work on every portal)
+        </p>
+        <dl className="mt-3 grid grid-cols-[auto_1fr] gap-x-6 gap-y-1 font-mono text-sm text-slate-900">
+          <dt className="text-slate-500">username</dt>
+          <dd>{DEMO_USERNAME}</dd>
+          <dt className="text-slate-500">password</dt>
+          <dd>{DEMO_PASSWORD}</dd>
+        </dl>
+      </section>
+
+      <section>
+        <h2 className="mb-4 text-sm font-medium uppercase tracking-wider text-slate-500">
+          Portals
+        </h2>
+        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {BRANDS.map((b) => (
+            <li
+              key={b.slug}
+              className="flex flex-col rounded-lg border border-slate-200 bg-white p-5 shadow-sm transition hover:shadow-md"
             >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+              <div className={`mb-3 h-1 w-10 rounded ${b.accent.bg}`} />
+              <h3 className="text-lg font-semibold text-slate-900">{b.name}</h3>
+              <p className="mt-1 flex-1 text-sm text-slate-600">{b.tagline}</p>
+              <span
+                className={`mt-3 inline-block self-start rounded px-2 py-0.5 text-xs font-medium ${b.accent.chip}`}
+              >
+                {b.difficulty}
+              </span>
+              <Link
+                href={`/sites/${b.slug}/login`}
+                className="mt-4 inline-flex items-center text-sm font-medium text-slate-900 hover:underline"
+              >
+                Open portal →
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <footer className="mt-12 text-xs text-slate-400">
+        Built with Next.js 16 · App Router · Tailwind v4.
+      </footer>
+    </main>
   );
 }
